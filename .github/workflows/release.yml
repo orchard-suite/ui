@@ -1,0 +1,22 @@
+name: Release
+
+# Every push to main may release, through the pipeline kit's version
+# workflow (orchard-suite/pipelines). The landing already ran the full check
+# and signed its proof; the witness runs it again in a run of its own
+# (test.yml). The tag is the whole release: a member installs the package
+# from it, `github:orchard-suite/ui#vX.Y.Z`, with its built `dist` inside.
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '**/*.md'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  version:
+    uses: orchard-suite/pipelines/.github/workflows/version.yml@v2
+    with:
+      allowed-signers: ${{ vars.RELEASE_DAMNIT_ALLOWED_SIGNERS }}

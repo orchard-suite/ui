@@ -1,0 +1,3 @@
+node_modules/
+# The built package ships in the tree: a member installs it from a tag.
+!dist/
