@@ -23,8 +23,8 @@ It is installed from a release tag, with its built `dist` inside. React 19
 is a peer.
 
 ```sh
-npm install github:orchard-suite/ui#v0.1.0
-bun add github:orchard-suite/ui#v0.1.0
+npm install github:orchard-suite/ui#v0.2.0
+bun add github:orchard-suite/ui#v0.2.0
 ```
 
 Import the stylesheet once, where the app loads its own:

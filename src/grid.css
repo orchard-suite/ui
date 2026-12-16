@@ -1,0 +1,657 @@
+/*
+ * @orchard-suite/ui: the grids' stylesheet. Every colour and size is a
+ * custom property, defaulted here at no specificity, so a member sets its own
+ * on :root (or any element above a grid) and they win. README lists them.
+ */
+:where(:root) {
+  --oui-font: inherit;
+  --oui-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --oui-font-size: 13px;
+  --oui-small: 12px;
+  --oui-radius: 6px;
+  --oui-bg: #0a0b0e;
+  --oui-head-bg: #101217;
+  --oui-hover: #151821;
+  --oui-selected: #151821;
+  --oui-line: #1b1f2a;
+  --oui-rule: #262b38;
+  --oui-border: #1b1f2a;
+  --oui-text: #c6cbd6;
+  --oui-text-strong: #ffffff;
+  --oui-text-head: #979eb0;
+  --oui-text-muted: #8c93a3;
+  --oui-text-faint: #818898;
+  --oui-accent: #7c9cff;
+  --oui-danger: #ff4a3d;
+  --oui-shade: rgba(0, 0, 0, 0.55);
+  --oui-pop-bg: #151821;
+  --oui-pop-border: #363c4c;
+  --oui-pop-hover: #262b38;
+  --oui-pop-on: #1b1f2a;
+  --oui-chip-ink: 72%;
+  --oui-share-none: #363c4c;
+  --oui-share-rest: #8c93a3;
+  --oui-signal-red: #ff4a3d;
+  --oui-signal-amber: #ffb02e;
+  --oui-signal-green: #2fd07a;
+  --oui-signal-grey: #5f6778;
+  --oui-v-blue: #4c8dff;
+  --oui-v-turquoise: #22c3c3;
+  --oui-v-green: #2fd07a;
+  --oui-v-lime: #9fd341;
+  --oui-v-yellow: #f2c43d;
+  --oui-v-orange: #ff8f3a;
+  --oui-v-red: #ff5148;
+  --oui-v-pink: #f05fae;
+  --oui-v-purple: #9d7bff;
+  --oui-v-brown: #b9845a;
+  --oui-v-grey: #7d8597;
+}
+
+.oui-grid {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1 1 auto;
+  font-family: var(--oui-font);
+  font-size: var(--oui-font-size);
+  color: var(--oui-text);
+}
+.oui-grid *,
+.oui-pop *,
+.oui-tip * {
+  box-sizing: border-box;
+}
+.oui-scroll {
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow: auto;
+  border: 1px solid var(--oui-border);
+  border-radius: var(--oui-radius);
+  background: var(--oui-bg);
+  outline: none;
+}
+.oui-scroll:focus-visible {
+  box-shadow: 0 0 0 2px var(--oui-accent);
+}
+.oui-sheet {
+  position: relative;
+}
+.oui-head,
+.oui-row,
+.oui-foot {
+  display: flex;
+  width: 100%;
+}
+.oui-head {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--oui-rule);
+  background: var(--oui-head-bg);
+}
+.oui-th {
+  position: relative;
+  background: var(--oui-head-bg);
+}
+.oui-fill {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.oui-body {
+  position: relative;
+}
+.oui-line {
+  position: absolute;
+  left: 0;
+  width: 100%;
+}
+.oui-row {
+  border-bottom: 1px solid color-mix(in oklab, var(--oui-line) 60%, transparent);
+  background: var(--oui-bg);
+}
+.oui-row:hover,
+.oui-row:hover .oui-pin,
+.oui-row:hover .oui-lead,
+.oui-row:hover .oui-trail {
+  background: var(--oui-hover);
+}
+.oui-selected,
+.oui-selected .oui-pin,
+.oui-selected .oui-lead,
+.oui-selected .oui-trail {
+  background: var(--oui-selected);
+}
+.oui-quiet {
+  color: var(--oui-text-muted);
+}
+.oui-group,
+.oui-group .oui-pin,
+.oui-group .oui-lead,
+.oui-group .oui-trail,
+.oui-group:hover,
+.oui-group:hover .oui-pin {
+  background: var(--oui-head-bg);
+}
+.oui-group {
+  border-bottom: 1px solid var(--oui-rule);
+}
+.oui-td {
+  padding: 6px 10px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.oui-group .oui-td {
+  padding: 8px 10px;
+}
+.oui-press {
+  cursor: pointer;
+}
+.oui-press:hover {
+  box-shadow: inset 0 0 0 1px var(--oui-text-faint);
+}
+.oui-on {
+  outline: 2px solid var(--oui-accent);
+  outline-offset: -2px;
+}
+.oui-end {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.oui-pin {
+  position: sticky;
+  z-index: 2;
+  background: var(--oui-bg);
+}
+.oui-th.oui-pin,
+.oui-tf.oui-pin {
+  background: var(--oui-head-bg);
+}
+.oui-pin-last {
+  box-shadow: 1px 0 0 var(--oui-rule);
+}
+.oui-lead {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--oui-bg);
+}
+.oui-lead-in {
+  display: flex;
+  align-items: stretch;
+  align-self: stretch;
+  width: 100%;
+}
+.oui-edge {
+  flex: none;
+  align-self: stretch;
+  background: var(--oui-text-faint);
+}
+.oui-trail {
+  position: sticky;
+  right: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--oui-bg);
+  border-left: 1px solid var(--oui-rule);
+  box-shadow: -18px 0 16px -8px var(--oui-shade);
+}
+.oui-side-head {
+  background: var(--oui-head-bg);
+}
+.oui-opener {
+  display: grid;
+  place-items: center;
+  margin: auto;
+  padding: 2px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--oui-text-muted);
+  cursor: pointer;
+}
+.oui-opener:hover {
+  color: var(--oui-text-strong);
+}
+.oui-head-button {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  padding: 8px 10px 6px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.oui-head-button:hover {
+  background: var(--oui-hover);
+}
+.oui-end .oui-head-button {
+  align-items: flex-end;
+  text-align: right;
+}
+.oui-head-plain {
+  padding: 8px;
+}
+.oui-head-title,
+.oui-list-head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--oui-small);
+  font-weight: 500;
+  color: var(--oui-text-head);
+  overflow-wrap: anywhere;
+}
+.oui-list-head {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.oui-head-title.oui-strong,
+.oui-list-head.oui-strong {
+  color: var(--oui-text-strong);
+}
+.oui-note {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--oui-text-muted);
+}
+.oui-squares {
+  display: flex;
+  gap: 4px;
+  margin-top: 4px;
+}
+.oui-square {
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+}
+.oui-square-empty {
+  box-shadow: inset 0 0 0 1px var(--oui-text-faint);
+}
+.oui-resize {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: -4px;
+  z-index: 3;
+  width: 8px;
+  cursor: col-resize;
+}
+.oui-resize:hover {
+  background: color-mix(in oklab, var(--oui-accent) 40%, transparent);
+}
+.oui-feet {
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+  border-top: 1px solid var(--oui-rule);
+  background: var(--oui-head-bg);
+}
+.oui-foot + .oui-foot {
+  border-top: 1px solid var(--oui-line);
+}
+.oui-tf {
+  font-size: var(--oui-small);
+  background: var(--oui-head-bg);
+  display: flex;
+  align-items: center;
+}
+.oui-tf > .oui-dist,
+.oui-tf > span:not(.oui-foot-button) {
+  margin: 10px 8px;
+}
+.oui-foot-button {
+  display: flex;
+  width: 100%;
+  align-items: baseline;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 0;
+  background: none;
+  color: var(--oui-text-faint);
+  font: inherit;
+  cursor: pointer;
+}
+span.oui-foot-button {
+  cursor: default;
+}
+.oui-foot-button:hover {
+  background: var(--oui-hover);
+  color: var(--oui-text);
+}
+.oui-foot-set {
+  color: var(--oui-text);
+}
+.oui-end .oui-foot-button {
+  justify-content: flex-end;
+}
+.oui-detail {
+  border-bottom: 1px solid var(--oui-rule);
+  background: var(--oui-head-bg);
+}
+.oui-detail-in {
+  position: sticky;
+  left: 0;
+  padding: 12px 16px;
+}
+.oui-pending {
+  display: block;
+  width: 66%;
+  height: 10px;
+  margin: 4px 0;
+  border-radius: 2px;
+  background: var(--oui-line);
+}
+.oui-empty {
+  padding: 40px 16px;
+  text-align: center;
+  color: var(--oui-text-muted);
+}
+.oui-more {
+  pointer-events: none;
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  right: 1px;
+  width: 40px;
+  border-radius: 0 var(--oui-radius) var(--oui-radius) 0;
+  background: linear-gradient(to left, var(--oui-bg), transparent);
+}
+.oui-group-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 8px;
+}
+.oui-group-value {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.oui-group-span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--oui-text);
+  font-family: var(--oui-mono);
+  font-size: var(--oui-small);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.oui-title-link {
+  display: inline-block;
+  min-width: 24px;
+  margin: -4px 0;
+  padding: 4px 0;
+  color: var(--oui-text-strong);
+  text-decoration: none;
+}
+.oui-title-link[href]:hover {
+  text-decoration: underline;
+}
+.oui-link {
+  display: inline-block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 24px;
+  color: var(--oui-accent);
+  text-decoration: none;
+}
+.oui-link:hover {
+  text-decoration: underline;
+}
+.oui-chips {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.oui-ref {
+  display: inline-flex;
+  min-width: 0;
+  flex-shrink: 1;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px;
+  border: 1px solid var(--oui-rule);
+  border-radius: var(--oui-radius);
+  background: var(--oui-hover);
+  color: var(--oui-text);
+  font-size: var(--oui-small);
+  line-height: 16px;
+  text-decoration: none;
+}
+a.oui-ref:hover {
+  border-color: var(--oui-text-faint);
+}
+.oui-chip {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 1px 8px;
+  border-radius: 999px;
+  vertical-align: middle;
+  font-size: var(--oui-small);
+  font-weight: 500;
+}
+.oui-lamp {
+  display: inline-block;
+  flex: none;
+  width: 10px;
+  height: 10px;
+}
+.oui-lamp-green {
+  border-radius: 999px;
+  background: var(--oui-signal-green);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--oui-signal-green) 40%, transparent), 0 0 10px color-mix(in oklab, var(--oui-signal-green) 45%, transparent);
+}
+.oui-lamp-amber {
+  border-radius: 1px;
+  background: var(--oui-signal-amber);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--oui-signal-amber) 40%, transparent), 0 0 10px color-mix(in oklab, var(--oui-signal-amber) 45%, transparent);
+}
+.oui-lamp-red {
+  border-radius: 1px;
+  transform: rotate(45deg) scale(0.85);
+  background: var(--oui-signal-red);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--oui-signal-red) 40%, transparent), 0 0 10px color-mix(in oklab, var(--oui-signal-red) 45%, transparent);
+}
+.oui-lamp-grey {
+  border-radius: 999px;
+  border: 1.5px solid var(--oui-signal-grey);
+}
+@media (forced-colors: active) {
+  .oui-lamp {
+    forced-color-adjust: none;
+  }
+}
+.oui-with-lamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.oui-dist {
+  display: flex;
+  width: 100%;
+  height: 14px;
+  align-items: center;
+}
+.oui-share {
+  min-width: 4px;
+  height: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  transition: height 100ms, opacity 100ms;
+}
+button.oui-share {
+  cursor: pointer;
+}
+.oui-share-none {
+  background: var(--oui-share-none);
+}
+.oui-share-rest {
+  background: var(--oui-share-rest);
+}
+.oui-share-up {
+  height: 14px;
+}
+.oui-share-dim {
+  opacity: 0.6;
+}
+.oui-tip {
+  pointer-events: none;
+  position: fixed;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  transform: translate(-50%, -100%);
+  border: 1px solid var(--oui-pop-border);
+  border-radius: var(--oui-radius);
+  background: var(--oui-pop-bg);
+  box-shadow: 0 8px 30px var(--oui-shade);
+  color: var(--oui-text);
+  font-family: var(--oui-font);
+  white-space: nowrap;
+}
+.oui-tip-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--oui-small);
+}
+.oui-tip-hint {
+  font-size: 11px;
+  color: var(--oui-text-muted);
+}
+.oui-pop {
+  position: fixed;
+  z-index: 50;
+  max-width: calc(100vw - 16px);
+  padding: 4px 0;
+  border: 1px solid var(--oui-pop-border);
+  border-radius: var(--oui-radius);
+  background: var(--oui-pop-bg);
+  box-shadow: 0 8px 30px var(--oui-shade);
+  color: var(--oui-text);
+  font-family: var(--oui-font);
+  outline: none;
+}
+.oui-section {
+  padding: 8px 12px 4px;
+  font-size: var(--oui-small);
+  font-weight: 500;
+  color: var(--oui-text-muted);
+}
+.oui-item {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+.oui-item:hover,
+.oui-item:focus-visible {
+  background: var(--oui-pop-hover);
+  outline: none;
+}
+.oui-item-on {
+  background: var(--oui-pop-on);
+}
+.oui-item-danger {
+  color: var(--oui-danger);
+}
+.oui-strong {
+  color: var(--oui-text-strong);
+}
+.oui-muted {
+  color: var(--oui-text-muted);
+}
+.oui-faint {
+  color: var(--oui-text-faint);
+}
+.oui-small {
+  font-size: var(--oui-small);
+}
+.oui-mono {
+  font-family: var(--oui-mono);
+  font-size: var(--oui-small);
+}
+.oui-nums {
+  font-variant-numeric: tabular-nums;
+}
+.oui-nowrap {
+  white-space: nowrap;
+}
+.oui-truncate {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.oui-icon {
+  width: 14px;
+  height: 14px;
+}
+.oui-icon-md {
+  width: 16px;
+  height: 16px;
+}
+.oui-icon-sm {
+  flex: none;
+  width: 12px;
+  height: 12px;
+}
+.oui-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+/* A listing keeps each row to one line: a longer value ends in an ellipsis and says the rest on hover. */
+.oui-listing .oui-td {
+  padding: 6px 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  align-self: center;
+}
+.oui-listing .oui-row {
+  align-items: center;
+}
+.oui-listing .oui-row > .oui-pin,
+.oui-listing .oui-row > .oui-lead,
+.oui-listing .oui-row > .oui-trail {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+}
