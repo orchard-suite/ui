@@ -19,10 +19,13 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
-    "./grid.css": "./dist/grid.css"
+    "./grid.css": {
+      "types": "./dist/grid.css.d.ts",
+      "default": "./dist/grid.css"
+    }
   },
   "scripts": {
-    "build": "rm -rf dist && tsc -p tsconfig.build.json && cp src/grid.css dist/grid.css",
+    "build": "rm -rf dist && tsc -p tsconfig.build.json && cp src/grid.css dist/grid.css && printf '// The stylesheet, imported for its effect.\\nexport {}\\n' > dist/grid.css.d.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "bun test src"
   },
