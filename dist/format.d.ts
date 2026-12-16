@@ -9,7 +9,7 @@ export declare function cellText(value: unknown): string;
 export declare function moneyText(value: number, format: FieldFormat, locale?: string): string;
 /** A number as a person reads it: as its format says, or grouped with at most two decimals. */
 export declare function numberText(value: number, format?: FieldFormat, locale?: string): string;
-/** A moment in the reader's own time: the day and the minute. */
+/** A moment in the reader's own time: the day and the minute. A day with no time is that day, in no zone: midnight UTC read in Chicago would be the evening before. */
 export declare function when(iso: string): string;
 /** How long ago a moment was, or how far ahead, in its largest whole unit. */
 export declare function ago(iso: string | null | undefined, now?: number): string;
