@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.1.3](https://github.com/orchard-suite/ui/compare/v0.1.2...v0.1.3) (2026-12-19)
+
+### Bug Fixes
+
+* **ui:** show bare dates as days, clamp long cells ([18978f0](https://github.com/orchard-suite/ui/commit/18978f001d6474f977bf669075a9d4ef2c236b3c))
+
 ## [0.1.2](https://github.com/orchard-suite/ui/compare/v0.1.1...v0.1.2) (2026-12-16)
 
 ### Bug Fixes
