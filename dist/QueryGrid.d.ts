@@ -36,7 +36,7 @@ export declare const rowId: (row: Pick<QueryRow, 'blueprint' | 'key'>) => string
 /** The lines an answer draws, top to bottom: each group's heading, then what it holds unless it is folded, and an opened row followed by its detail. */
 export declare function queryLines(answer: Pick<QueryAnswer, 'rows' | 'groups'>, folded: ReadonlySet<string>, open: ReadonlySet<string>): Line[];
 export declare function QueryGrid({ answer, view, onView, label, hues, fromWords, rowHref, onOpenRow, renderDetail, renderCell, onNarrow, onRemove, onMove, onEditColumn, className }: QueryGridProps): import("react").JSX.Element;
-/** One value as the grid writes it: a status with its lamp, a time in the reader's own, a number with its separators, a list joined. */
+/** One value as the grid writes it: a status with its lamp, a time in the reader's own, a number with its separators, a list joined, and long words held to a few lines (the cell's menu and its row say the rest). */
 export declare function Cell({ value, column }: {
     value: unknown;
     column: QueryColumn;

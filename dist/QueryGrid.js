@@ -127,7 +127,7 @@ function groupLabel(g, columns) {
         return 'No value';
     return typeof g.value === 'number' && column?.kind === 'number' ? numberText(g.value, column.format) : cellText(g.value);
 }
-/** One value as the grid writes it: a status with its lamp, a time in the reader's own, a number with its separators, a list joined. */
+/** One value as the grid writes it: a status with its lamp, a time in the reader's own, a number with its separators, a list joined, and long words held to a few lines (the cell's menu and its row say the rest). */
 export function Cell({ value, column }) {
     const all = cells(value);
     if (!all.length)
@@ -139,7 +139,7 @@ export function Cell({ value, column }) {
         return _jsx(_Fragment, { children: all.map((v) => (typeof v === 'number' ? numberText(v, column.format) : cellText(v))).join(', ') });
     if (column.kind === 'datetime')
         return _jsx(_Fragment, { children: all.map((v) => (typeof v === 'string' && !Number.isNaN(Date.parse(v)) ? when(v) : cellText(v))).join(', ') });
-    return _jsx(_Fragment, { children: cellText(value) });
+    return _jsx("span", { className: "oui-clamp", children: cellText(value) });
 }
 /** What can be done with a column: its order, its groups, how it adds up, its width and place, and narrowing by it. */
 function HeaderMenu({ anchor, column, first, last, view, onView, onNarrow, onRemove, onMove, onEdit, onClose }) {

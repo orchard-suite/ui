@@ -32,8 +32,12 @@ export function moneyText(value, format, locale) {
 export function numberText(value, format, locale = 'en-US') {
     return format?.kind === 'currency' ? moneyText(value, format, locale) : value.toLocaleString(locale, { maximumFractionDigits: 2 });
 }
-/** A moment in the reader's own time: the day and the minute. */
+/** A value that names a calendar day and no time, such as 2026-09-07. */
+const DAY = /^\d{4}-\d{2}-\d{2}$/;
+/** A moment in the reader's own time: the day and the minute. A day with no time is that day, in no zone: midnight UTC read in Chicago would be the evening before. */
 export function when(iso) {
+    if (DAY.test(iso))
+        return new Date(`${iso}T00:00:00Z`).toLocaleDateString(undefined, { month: 'short', day: 'numeric', timeZone: 'UTC' });
     const d = new Date(iso);
     return `${d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })} ${d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' })}`;
 }

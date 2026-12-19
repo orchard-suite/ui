@@ -139,6 +139,7 @@ values win. Map them to your own tokens, so a theme change follows:
 | `--oui-head-bg` | The header, the feet, and a group's heading. |
 | `--oui-hover`, `--oui-selected` | A row under the pointer, and a ticked row. |
 | `--oui-line` | The rule under each row. |
+| `--oui-cell-lines` | How many lines a query's cell shows before its words stop (3). |
 | `--oui-rule` | The rule under the header, over the feet, and beside a pinned column. |
 | `--oui-border` | The grid's frame. |
 | `--oui-text`, `--oui-text-strong` | A cell, and a title, a group's value, a sorted header. |

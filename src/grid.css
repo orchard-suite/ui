@@ -610,6 +610,14 @@ button.oui-share {
 .oui-nowrap {
   white-space: nowrap;
 }
+/* Long words in a query's cell stop after a few lines, so one row never fills the grid. */
+.oui-clamp {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--oui-cell-lines, 3);
+  line-clamp: var(--oui-cell-lines, 3);
+  overflow: hidden;
+}
 .oui-truncate {
   min-width: 0;
   overflow: hidden;

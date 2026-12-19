@@ -281,7 +281,7 @@ function groupLabel(g: QueryAnswerGroup, columns: readonly QueryColumn[]): strin
   return typeof g.value === 'number' && column?.kind === 'number' ? numberText(g.value, column.format) : cellText(g.value)
 }
 
-/** One value as the grid writes it: a status with its lamp, a time in the reader's own, a number with its separators, a list joined. */
+/** One value as the grid writes it: a status with its lamp, a time in the reader's own, a number with its separators, a list joined, and long words held to a few lines (the cell's menu and its row say the rest). */
 export function Cell({ value, column }: { value: unknown; column: QueryColumn }) {
   const all = cells(value)
   if (!all.length) return null
@@ -294,7 +294,7 @@ export function Cell({ value, column }: { value: unknown; column: QueryColumn })
   }
   if (column.kind === 'number') return <>{all.map((v) => (typeof v === 'number' ? numberText(v, column.format) : cellText(v))).join(', ')}</>
   if (column.kind === 'datetime') return <>{all.map((v) => (typeof v === 'string' && !Number.isNaN(Date.parse(v)) ? when(v) : cellText(v))).join(', ')}</>
-  return <>{cellText(value)}</>
+  return <span className="oui-clamp">{cellText(value)}</span>
 }
 
 /** What can be done with a column: its order, its groups, how it adds up, its width and place, and narrowing by it. */
