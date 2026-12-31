@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.1.4](https://github.com/orchard-suite/ui/compare/v0.1.3...v0.1.4) (2026-12-31)
+
+### Features
+
+* **ui:** sprout panel beside a member's page ([29986d2](https://github.com/orchard-suite/ui/commit/29986d2408411e087b1739a9a77fb0c4a5464b87))
+
+### Bug Fixes
+
+* **ui:** open takes the app's whole address too ([2841d53](https://github.com/orchard-suite/ui/commit/2841d5383602748a0ace8c242d6755a11edd6a82))
+* **ui:** chat reads the window, and 1100 fits ([3a93a98](https://github.com/orchard-suite/ui/commit/3a93a982f99d5c0e9e9b48fdb90ceca611c8dee5))
+
 ## [0.1.3](https://github.com/orchard-suite/ui/compare/v0.1.2...v0.1.3) (2026-12-19)
 
 ### Bug Fixes
