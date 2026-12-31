@@ -3,7 +3,10 @@
 The Orchard suite's shared React components: the data grid Orrery draws its
 catalog listings and query answers with. A member that shows Orrery's data,
 such as a dashboard widget, draws it with the same grid, so it reads the same
-everywhere.
+everywhere. It also holds the panel that puts Sprout, Vantage's agent, beside
+any member's page: see "Sprout beside a page".
+
+The grid has:
 
 - A frozen title column, while the other columns scroll sideways.
 - Virtual rows: a hundred thousand rows cost what a screenful does.
@@ -115,6 +118,61 @@ too, with the view helpers the menus use (`sortedBy`, `groupedBy`,
 `totalled`, `pickedIn`, `widened`) and the formatting (`numberText`, `when`,
 `ago`).
 
+## Sprout beside a page
+
+`SproutPanel` puts a person's own Sprout chats beside a member's page. The
+chat is a page of Vantage's in a frame, so it is the same chat everywhere;
+this draws the panel, tells the chat what page is beside it, and runs what
+Sprout asks of that page. Vantage must name the member's address before it
+lets its page be framed there.
+
+```tsx
+import { SproutFace, SproutPanel, SproutStore, useSprout, useSproutRoom, useTwoPress } from '@orchard-suite/ui/sprout'
+import '@orchard-suite/ui/sprout.css'
+
+const sprout = new SproutStore()
+
+function App() {
+  const { open, face } = useSprout(sprout)
+  const press = useTwoPress(() => sprout.toggle(), () => sprout.full())
+  return (
+    <div style={{ paddingRight: useSproutRoom(sprout, 616) }}>
+      <button {...press} aria-pressed={open}><SproutFace state={open ? 'opened' : face} label="Sprout" /></button>
+      <main id="main">...</main>
+      <SproutPanel
+        store={sprout}
+        src="https://vantage.example.com/beside"
+        app="Catalog"
+        look="dark"
+        page={{ href: '/things/12', title: 'Checkout', decl: { things: [{ kind: 'service', title: 'Checkout', address: 'catalog/service/checkout' }], acts: ['go', 'mark', 'panel'] } }}
+        go={(href) => navigate(href)}
+      />
+    </div>
+  )
+}
+```
+
+- The page's body is `main#main`. A panel Sprout may open there carries
+  `data-sprout-panel="<its name>"`: a `details`, or a button that opens it.
+- The declaration's `things` are what the page is about, its `acts` what
+  Sprout may do on it, its `filters` each filter's words and address, and its
+  `opens` which of the member's addresses Sprout may open, in words. An act
+  moves only what the person sees. It never presses, sends, or saves.
+- `store.ask({ about, words })` opens the person's chat on a thing, or puts
+  words in the message box. `store.full()` goes to Sprout's own page.
+- `useSproutRoom(store, leave)` is the room the open panel takes: none while
+  it is shut, or on a window narrower than 1100 pixels, where it lies over the
+  page. At 640 pixels and less it is a sheet, `--oui-sprout-foot` above the
+  foot of the window.
+- `sproutRoom(store, leave)` is the same room read once, for a menu a page
+  places by hand.
+- The panel tells the chat how wide the whole window is, so a chat in a
+  narrow frame on a wide window keeps the sizes it has in Vantage.
+- Each message is checked on both ends: who sent it, and its shape.
+
+`PanelEnd` is Vantage's end of the line, and `pageRefOf`, `runAct`, and the
+rest are what both ends read a page with.
+
 ## Styling
 
 Every colour and size is a CSS custom property, defaulted at no specificity,
@@ -152,6 +210,11 @@ values win. Map them to your own tokens, so a theme change follows:
 | `--oui-share-none`, `--oui-share-rest` | The share of a bar for rows with no value, and for everything else. |
 | `--oui-signal-red`, `--oui-signal-amber`, `--oui-signal-green`, `--oui-signal-grey` | A status lamp. |
 | `--oui-v-blue`, `--oui-v-turquoise`, `--oui-v-green`, `--oui-v-lime`, `--oui-v-yellow`, `--oui-v-orange`, `--oui-v-red`, `--oui-v-pink`, `--oui-v-purple`, `--oui-v-brown`, `--oui-v-grey` | The colours a value wears as a chip and a share. |
+| `--oui-sprout-bg`, `--oui-sprout-line`, `--oui-sprout-ink`, `--oui-sprout-muted`, `--oui-sprout-hover`, `--oui-sprout-accent` | Sprout's panel around its frame: its ground, its edges, its words, a button under the pointer, and the width being dragged. |
+| `--oui-sprout-leaf`, `--oui-sprout-ok`, `--oui-sprout-bad` | Sprout's face at work, done, and stopped. |
+| `--oui-sprout-mark`, `--oui-sprout-mark-ink` | A passage Sprout marks on the page. |
+| `--oui-sprout-dim`, `--oui-sprout-shade` | The page behind the phone's sheet, and the shadow of a panel over the page. |
+| `--oui-sprout-foot`, `--oui-sprout-z` | How far above the window's foot the panel ends when it lies over the page, and its place in the stack. |
 
 ## Working on it
 

@@ -1,0 +1,235 @@
+/*
+ * @orchard-suite/ui: Sprout's panel beside a member's page, its face, and the
+ * light on a passage it marks. Every colour and size is a custom property,
+ * defaulted here at no specificity. README lists them.
+ */
+:where(:root) {
+  --oui-sprout-bg: #16171a;
+  --oui-sprout-line: #26262a;
+  --oui-sprout-ink: #eceae5;
+  --oui-sprout-muted: #a5a4a1;
+  --oui-sprout-hover: #2a2b31;
+  --oui-sprout-accent: #6f9cf6;
+  --oui-sprout-leaf: #5fd08a;
+  --oui-sprout-ok: #5fd08a;
+  --oui-sprout-bad: #ff8a80;
+  --oui-sprout-mark: rgba(111, 156, 246, 0.34);
+  --oui-sprout-mark-ink: inherit;
+  --oui-sprout-dim: rgba(5, 6, 8, 0.5);
+  --oui-sprout-shade: 0 12px 40px rgba(0, 0, 0, 0.45);
+  --oui-sprout-foot: 0px;
+  --oui-sprout-z: 46;
+}
+
+.osp {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--oui-sprout-z);
+  width: var(--osp-w, 400px);
+  box-sizing: border-box;
+  border-left: 1px solid var(--oui-sprout-line);
+  background: var(--oui-sprout-bg);
+  color: var(--oui-sprout-ink);
+}
+.osp[hidden] {
+  display: none;
+}
+.osp iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+}
+.osp:not([data-line='up']) iframe {
+  visibility: hidden;
+}
+.osp[data-dragging] iframe {
+  pointer-events: none;
+}
+.osp-grip {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -4px;
+  z-index: 1;
+  width: 8px;
+  cursor: col-resize;
+  touch-action: none;
+}
+.osp-grip::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 3px;
+  width: 2px;
+  background: transparent;
+}
+.osp-grip:hover::after,
+.osp[data-dragging] .osp-grip::after {
+  background: var(--oui-sprout-accent);
+}
+.osp-out {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.osp-out h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+.osp-out p {
+  margin: 0;
+  max-width: 32ch;
+  color: var(--oui-sprout-muted);
+}
+.osp-out span {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+.osp-out button {
+  padding: 6px 12px;
+  border: 1px solid var(--oui-sprout-line);
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+.osp-out button:hover {
+  background: var(--oui-sprout-hover);
+}
+.osp-out button:focus-visible {
+  outline: 2px solid var(--oui-sprout-accent);
+  outline-offset: 2px;
+}
+.osp-dim {
+  display: none;
+}
+
+@media (max-width: 1099px) {
+  .osp {
+    bottom: var(--oui-sprout-foot);
+    width: min(400px, 100vw);
+    box-shadow: var(--oui-sprout-shade);
+  }
+  .osp-grip {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .osp {
+    top: auto;
+    left: 0;
+    width: auto;
+    height: min(78dvh, calc(100dvh - 120px));
+    overflow: hidden;
+    border-left: 0;
+    border-top: 1px solid var(--oui-sprout-line);
+    border-radius: 18px 18px 0 0;
+    box-shadow: none;
+  }
+  .osp-dim {
+    display: block;
+    position: fixed;
+    inset: 0 0 var(--oui-sprout-foot);
+    z-index: calc(var(--oui-sprout-z) - 1);
+    background: var(--oui-sprout-dim);
+  }
+}
+@media print {
+  .osp,
+  .osp-dim {
+    display: none;
+  }
+}
+
+::highlight(sprout-mark) {
+  background-color: var(--oui-sprout-mark);
+  color: var(--oui-sprout-mark-ink);
+}
+
+.sface {
+  display: block;
+  overflow: visible;
+  color: var(--oui-sprout-muted);
+}
+.sface .sf-plant {
+  transform-origin: 12px 22px;
+}
+.sface .sf-l {
+  transform-origin: 12px 15px;
+}
+.sface .sf-r {
+  transform-origin: 12px 12px;
+}
+.sface .sf-plant,
+.sface .sf-l,
+.sface .sf-r {
+  transition: transform 0.2s ease;
+}
+.sface .sf-bud {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.sface:is([data-state='opened'], [data-state='turned'], [data-state='working']) {
+  color: var(--oui-sprout-leaf);
+}
+.sface[data-state='opened'] .sf-l {
+  transform: rotate(14deg);
+}
+.sface[data-state='opened'] .sf-r {
+  transform: rotate(-10deg);
+}
+.sface[data-state='turned'] .sf-plant {
+  transform: rotate(-14deg);
+}
+.sface[data-state='working'] .sf-l {
+  transform: rotate(38deg) scale(0.82);
+}
+.sface[data-state='working'] .sf-r {
+  transform: rotate(-30deg) scale(0.82);
+}
+.sface[data-state='working'] .sf-bud {
+  opacity: 1;
+}
+.sface[data-state='done'] {
+  color: var(--oui-sprout-ok);
+}
+.sface[data-state='done'] .sf-l {
+  transform: rotate(-8deg) scale(1.08);
+}
+.sface[data-state='done'] .sf-r {
+  transform: rotate(8deg) scale(1.08);
+}
+.sface[data-state='failed'] {
+  color: var(--oui-sprout-bad);
+}
+.sface[data-state='failed'] .sf-l {
+  transform: rotate(-42deg);
+}
+.sface[data-state='failed'] .sf-r {
+  transform: rotate(56deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sface .sf-plant,
+  .sface .sf-l,
+  .sface .sf-r,
+  .sface .sf-bud {
+    transition: none;
+  }
+}
