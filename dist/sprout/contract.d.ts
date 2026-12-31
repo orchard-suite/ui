@@ -31,12 +31,13 @@ export interface PageRef {
     readonly selected?: string | undefined;
     readonly acts?: readonly PageAct[] | undefined;
 }
-/** A page's declaration: its things and its acts, each filter's words and where it goes, and which addresses `open` may take the person to, in words. */
+/** A page's declaration: its things and its acts, each filter's words and where it goes, which addresses `open` may take the person to, in words, and the app's own pages by their address, which any page may open. */
 export interface PageDecl {
     readonly things: readonly PageThing[];
     readonly acts: readonly PageActKind[];
     readonly filters?: Readonly<Record<string, string>>;
     readonly opens?: string;
+    readonly places?: readonly string[];
 }
 export type Look = 'light' | 'dark';
 /** What Sprout is doing, as its face shows it. */
