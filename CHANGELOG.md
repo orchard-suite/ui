@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.1.5](https://github.com/orchard-suite/ui/compare/v0.1.4...v0.1.5) (2026-12-31)
+
+### Features
+
+* **ui:** a page names the pages open may reach ([9cf3c4a](https://github.com/orchard-suite/ui/commit/9cf3c4a11d059bab1bdb128db9bfc5d912d5c9d3))
+
 ## [0.1.4](https://github.com/orchard-suite/ui/compare/v0.1.3...v0.1.4) (2026-12-31)
 
 ### Features
