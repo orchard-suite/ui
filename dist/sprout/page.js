@@ -132,7 +132,7 @@ export function runAct(input, decl, go, root = pageRoot()) {
             return Boolean(href);
         }
         case 'open': {
-            const href = want.startsWith('/') ? ownAddress(want) : undefined;
+            const href = /^(\/|https?:)/.test(want) ? ownAddress(want) : undefined;
             if (href)
                 go(href);
             return Boolean(href);
