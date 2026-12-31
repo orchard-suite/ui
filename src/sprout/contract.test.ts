@@ -4,7 +4,7 @@ import { PanelEnd } from './panel-end.js'
 import { SproutStore } from './store.js'
 
 const PAGE: PageRef = { href: '/things/12', title: 'Checkout', things: [{ kind: 'service', title: 'Checkout' }] }
-const HELLO = wrap({ kind: 'hello', app: 'Catalog', look: 'dark', page: PAGE, shown: true })
+const HELLO = wrap({ kind: 'hello', app: 'Catalog', look: 'dark', width: 1440, page: PAGE, shown: true })
 
 describe('a message', () => {
   test('is read only in the shape it was made in', () => {

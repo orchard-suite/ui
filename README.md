@@ -161,9 +161,13 @@ function App() {
 - `store.ask({ about, words })` opens the person's chat on a thing, or puts
   words in the message box. `store.full()` goes to Sprout's own page.
 - `useSproutRoom(store, leave)` is the room the open panel takes: none while
-  it is shut, or on a window of 1100 pixels and less, where it lies over the
+  it is shut, or on a window narrower than 1100 pixels, where it lies over the
   page. At 640 pixels and less it is a sheet, `--oui-sprout-foot` above the
   foot of the window.
+- `sproutRoom(store, leave)` is the same room read once, for a menu a page
+  places by hand.
+- The panel tells the chat how wide the whole window is, so a chat in a
+  narrow frame on a wide window keeps the sizes it has in Vantage.
 - Each message is checked on both ends: who sent it, and its shape.
 
 `PanelEnd` is Vantage's end of the line, and `pageRefOf`, `runAct`, and the

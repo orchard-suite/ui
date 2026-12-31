@@ -2,7 +2,7 @@ import { useSyncExternalStore } from 'react';
 /** The panel's narrowest and first width; a narrower panel is a closed one. */
 export const PANEL_MIN_WIDTH = 400;
 /** At this window width and below, the panel lays over the page and takes no room from it. */
-export const PANEL_OVER_AT = 1100;
+export const PANEL_OVER_AT = 1099;
 const OPEN = 'sprout.open';
 const WIDTH = 'sprout.panel-beside-width';
 function keep(storage, key, value) {
@@ -123,13 +123,16 @@ const hearOver = (fn) => {
 };
 /** The widest the panel gets in this window: what is left past the member's own room. */
 export const widest = (leave, viewport = innerWidth) => Math.max(PANEL_MIN_WIDTH, viewport - leave);
+const roomOf = (s, leave, viewport) => (s.open && viewport ? Math.min(s.width, widest(leave, viewport)) : 0);
+/** The window's width, or none where the panel lays over the page. */
+const viewportNow = () => (matchMedia(OVER).matches ? 0 : innerWidth);
+/** The room as it stands now, for what a page places by hand, such as a menu that must stay clear of the panel. */
+export const sproutRoom = (store, leave) => roomOf(store.get(), leave, viewportNow());
 /**
  * The room the open panel takes from the page, in pixels: none while it is
  * shut, or while it lays over the page. `leave` is what the member keeps for
  * itself: its side bar, and its page at its narrowest.
  */
 export function useSproutRoom(store, leave) {
-    const s = useSprout(store);
-    const viewport = useSyncExternalStore(hearOver, () => (matchMedia(OVER).matches ? 0 : innerWidth), () => 0);
-    return s.open && viewport ? Math.min(s.width, widest(leave, viewport)) : 0;
+    return roomOf(useSprout(store), leave, useSyncExternalStore(hearOver, viewportNow, () => 0));
 }

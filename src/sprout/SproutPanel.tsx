@@ -72,7 +72,7 @@ export function SproutPanel({ store, src, app, look, page, go, leave = 616 }: Sp
   const hello = (): void => {
     const ref = read()
     told.current = JSON.stringify(ref)
-    say({ kind: 'hello', app, look, page: ref, shown: open })
+    say({ kind: 'hello', app, look, width: innerWidth, page: ref, shown: open })
   }
 
   useEffect(() => {
@@ -130,6 +130,13 @@ export function SproutPanel({ store, src, app, look, page, go, leave = 616 }: Sp
   useEffect(() => {
     if (up) say({ kind: 'look', look })
   }, [up, look, say])
+  useEffect(() => {
+    if (!up) return
+    const tell = (): void => say({ kind: 'width', width: innerWidth })
+    tell()
+    addEventListener('resize', tell)
+    return () => removeEventListener('resize', tell)
+  }, [up, say])
   useEffect(() => {
     if (up) say({ kind: 'shown', shown: open })
   }, [up, open, say])
@@ -198,7 +205,9 @@ export function SproutPanel({ store, src, app, look, page, go, leave = 616 }: Sp
         data-dragging={dragging ? '' : undefined}
         style={width ? ({ '--osp-w': `${width}px` } as CSSProperties) : undefined}
         onKeyDown={(e: KeyboardEvent) => {
-          if (e.key === 'Escape' && !e.defaultPrevented) store.close()
+          if (e.key !== 'Escape' || e.defaultPrevented) return
+          e.preventDefault()
+          store.close()
         }}
       >
         <div role="separator" aria-orientation="vertical" aria-label="Resize Sprout" aria-valuenow={width} aria-valuemin={PANEL_MIN_WIDTH} className="osp-grip" {...drag} />

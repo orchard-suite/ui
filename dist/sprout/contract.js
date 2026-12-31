@@ -6,7 +6,7 @@
 /** The acts a page may offer Sprout: go to a spot, mark a passage, open a panel, set a filter, open another page of the same app. */
 export const PAGE_ACTS = ['go', 'mark', 'panel', 'filter', 'open'];
 /** The most a page may say, so one message never carries a page's whole body. */
-export const PAGE_LIMITS = { things: 12, acts: 5, targets: 24, selected: 1000, words: 200 };
+export const PAGE_LIMITS = { things: 12, acts: 5, targets: 24, selected: 1000, words: 200, kind: 40 };
 const FACES = ['resting', 'opened', 'turned', 'working', 'done', 'failed'];
 /** What marks a message as one of these, and the form it is in. */
 const MARK = 'sprout';
@@ -20,15 +20,17 @@ const listOf = (v, max, each) => v === undefined || (Array.isArray(v) && v.lengt
 const HREF = 2000;
 const TITLE = 300;
 const WORDS = 4000;
-const isThing = (v) => isObject(v) && text(v.kind, 40) && text(v.title, PAGE_LIMITS.words) && maybeText(v.address, PAGE_LIMITS.words);
+const isThing = (v) => isObject(v) && text(v.kind, PAGE_LIMITS.kind) && text(v.title, PAGE_LIMITS.words) && maybeText(v.address, PAGE_LIMITS.words);
 const isAct = (v) => isObject(v) && PAGE_ACTS.includes(v.act) && text(v.says, PAGE_LIMITS.words) && listOf(v.targets, PAGE_LIMITS.targets, (t) => text(t, PAGE_LIMITS.words));
 export const isPageRef = (v) => isObject(v) && text(v.href, HREF) && text(v.title, TITLE) && listOf(v.things, PAGE_LIMITS.things, isThing) && maybeText(v.selected, PAGE_LIMITS.selected) && listOf(v.acts, PAGE_LIMITS.acts, isAct);
 const isLook = (v) => v === 'light' || v === 'dark';
+const isWidth = (v) => typeof v === 'number' && Number.isFinite(v) && v > 0;
 const isPage = (v) => v === null || isPageRef(v);
 const MEMBER = {
-    hello: (m) => text(m.app, 40) && isLook(m.look) && isPage(m.page) && typeof m.shown === 'boolean',
+    hello: (m) => text(m.app, 40) && isLook(m.look) && isWidth(m.width) && isPage(m.page) && typeof m.shown === 'boolean',
     page: (m) => isPage(m.page),
     look: (m) => isLook(m.look),
+    width: (m) => isWidth(m.width),
     shown: (m) => typeof m.shown === 'boolean',
     ask: (m) => maybeText(m.about, 600) && maybeText(m.words, WORDS),
     full: () => true,

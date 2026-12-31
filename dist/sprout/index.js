@@ -8,4 +8,4 @@ export { findPassage, leavePage, lightRange, MARK_HIGHLIGHT, ownAddress, pageRef
 export { PanelEnd } from './panel-end.js';
 export { useTwoPress } from './press.js';
 export { SproutPanel } from './SproutPanel.js';
-export { PANEL_MIN_WIDTH, PANEL_OVER_AT, SproutStore, useSprout, useSproutRoom } from './store.js';
+export { PANEL_MIN_WIDTH, PANEL_OVER_AT, sproutRoom, SproutStore, useSprout, useSproutRoom } from './store.js';

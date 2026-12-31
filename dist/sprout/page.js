@@ -37,11 +37,13 @@ function actsOf(decl, root) {
         .filter((a) => targets[a] === undefined || targets[a].length > 0)
         .map((act) => ({ act, says: (act === 'open' && decl.opens ? decl.opens : SAYS[act]).slice(0, PAGE_LIMITS.words), ...(targets[act] ? { targets: targets[act] } : {}) }));
 }
+/** A thing with its name cut to what a page may say. An address is said whole or not at all: half of one names another thing. */
+const clipped = (t) => ({ kind: t.kind.slice(0, PAGE_LIMITS.kind), title: t.title.slice(0, PAGE_LIMITS.words), ...(t.address && t.address.length <= PAGE_LIMITS.words ? { address: t.address } : {}) });
 /** The page as Sprout reads it: where it is, its things, the words selected, and the acts open on it. */
 export function pageRefOf(href, title, decl, selected, root = pageRoot()) {
     const acts = actsOf(decl, root);
     const said = words(selected).slice(0, PAGE_LIMITS.selected);
-    return { href, title, things: decl.things.slice(0, PAGE_LIMITS.things), ...(said ? { selected: said } : {}), ...(acts.length ? { acts: acts.slice(0, PAGE_LIMITS.acts) } : {}) };
+    return { href, title: title.slice(0, PAGE_LIMITS.words), things: decl.things.slice(0, PAGE_LIMITS.things).map(clipped), ...(said ? { selected: said } : {}), ...(acts.length ? { acts: acts.slice(0, PAGE_LIMITS.acts) } : {}) };
 }
 /** The range of the first place the words stand in the page's text, across the elements they span. */
 export function findPassage(root, passage) {

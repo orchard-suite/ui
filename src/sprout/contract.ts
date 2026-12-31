@@ -9,7 +9,7 @@ export const PAGE_ACTS = ['go', 'mark', 'panel', 'filter', 'open'] as const
 export type PageActKind = (typeof PAGE_ACTS)[number]
 
 /** The most a page may say, so one message never carries a page's whole body. */
-export const PAGE_LIMITS = { things: 12, acts: 5, targets: 24, selected: 1000, words: 200 } as const
+export const PAGE_LIMITS = { things: 12, acts: 5, targets: 24, selected: 1000, words: 200, kind: 40 } as const
 
 /** A thing on the page: what it is, its name, and its address when it has one. */
 export interface PageThing {
@@ -52,9 +52,11 @@ const FACES: readonly unknown[] = ['resting', 'opened', 'turned', 'working', 'do
 /** What the member tells the panel. */
 export type MemberMessage =
   /** Said each time the frame loads, and first: who the member is, and how things stand. */
-  | { readonly kind: 'hello'; readonly app: string; readonly look: Look; readonly page: PageRef | null; readonly shown: boolean }
+  | { readonly kind: 'hello'; readonly app: string; readonly look: Look; readonly width: number; readonly page: PageRef | null; readonly shown: boolean }
   | { readonly kind: 'page'; readonly page: PageRef | null }
   | { readonly kind: 'look'; readonly look: Look }
+  /** How wide the person's window is. The frame is a narrow strip of it, and cannot tell a desk's window from a phone's. */
+  | { readonly kind: 'width'; readonly width: number }
   | { readonly kind: 'shown'; readonly shown: boolean }
   /** Opens the person's chat on a thing, or puts words in the message box. Nothing is ever sent for the person. */
   | { readonly kind: 'ask'; readonly about?: string | undefined; readonly words?: string | undefined }
@@ -91,19 +93,21 @@ const HREF = 2000
 const TITLE = 300
 const WORDS = 4000
 
-const isThing = (v: unknown): boolean => isObject(v) && text(v.kind, 40) && text(v.title, PAGE_LIMITS.words) && maybeText(v.address, PAGE_LIMITS.words)
+const isThing = (v: unknown): boolean => isObject(v) && text(v.kind, PAGE_LIMITS.kind) && text(v.title, PAGE_LIMITS.words) && maybeText(v.address, PAGE_LIMITS.words)
 const isAct = (v: unknown): boolean => isObject(v) && (PAGE_ACTS as readonly unknown[]).includes(v.act) && text(v.says, PAGE_LIMITS.words) && listOf(v.targets, PAGE_LIMITS.targets, (t) => text(t, PAGE_LIMITS.words))
 
 export const isPageRef = (v: unknown): v is PageRef =>
   isObject(v) && text(v.href, HREF) && text(v.title, TITLE) && listOf(v.things, PAGE_LIMITS.things, isThing) && maybeText(v.selected, PAGE_LIMITS.selected) && listOf(v.acts, PAGE_LIMITS.acts, isAct)
 
 const isLook = (v: unknown): boolean => v === 'light' || v === 'dark'
+const isWidth = (v: unknown): boolean => typeof v === 'number' && Number.isFinite(v) && v > 0
 const isPage = (v: unknown): boolean => v === null || isPageRef(v)
 
 const MEMBER: { readonly [K in MemberMessage['kind']]: (m: Fields) => boolean } = {
-  hello: (m) => text(m.app, 40) && isLook(m.look) && isPage(m.page) && typeof m.shown === 'boolean',
+  hello: (m) => text(m.app, 40) && isLook(m.look) && isWidth(m.width) && isPage(m.page) && typeof m.shown === 'boolean',
   page: (m) => isPage(m.page),
   look: (m) => isLook(m.look),
+  width: (m) => isWidth(m.width),
   shown: (m) => typeof m.shown === 'boolean',
   ask: (m) => maybeText(m.about, 600) && maybeText(m.words, WORDS),
   full: () => true,

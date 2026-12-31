@@ -8,6 +8,7 @@ export declare const PAGE_LIMITS: {
     readonly targets: 24;
     readonly selected: 1000;
     readonly words: 200;
+    readonly kind: 40;
 };
 /** A thing on the page: what it is, its name, and its address when it has one. */
 export interface PageThing {
@@ -47,6 +48,7 @@ export type MemberMessage =
     readonly kind: 'hello';
     readonly app: string;
     readonly look: Look;
+    readonly width: number;
     readonly page: PageRef | null;
     readonly shown: boolean;
 } | {
@@ -55,6 +57,11 @@ export type MemberMessage =
 } | {
     readonly kind: 'look';
     readonly look: Look;
+}
+/** How wide the person's window is. The frame is a narrow strip of it, and cannot tell a desk's window from a phone's. */
+ | {
+    readonly kind: 'width';
+    readonly width: number;
 } | {
     readonly kind: 'shown';
     readonly shown: boolean;

@@ -2,7 +2,7 @@ import type { FaceState, MemberMessage } from './contract.js';
 /** The panel's narrowest and first width; a narrower panel is a closed one. */
 export declare const PANEL_MIN_WIDTH = 400;
 /** At this window width and below, the panel lays over the page and takes no room from it. */
-export declare const PANEL_OVER_AT = 1100;
+export declare const PANEL_OVER_AT = 1099;
 export interface SproutState {
     readonly open: boolean;
     /** The frame is there: the panel was opened, or is about to be. */
@@ -53,6 +53,8 @@ export declare class SproutStore {
 export declare function useSprout(store: SproutStore): SproutState;
 /** The widest the panel gets in this window: what is left past the member's own room. */
 export declare const widest: (leave: number, viewport?: number) => number;
+/** The room as it stands now, for what a page places by hand, such as a menu that must stay clear of the panel. */
+export declare const sproutRoom: (store: SproutStore, leave: number) => number;
 /**
  * The room the open panel takes from the page, in pixels: none while it is
  * shut, or while it lays over the page. `leave` is what the member keeps for
