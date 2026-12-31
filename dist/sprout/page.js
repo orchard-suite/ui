@@ -31,7 +31,7 @@ function actsOf(decl, root) {
         mark: undefined,
         panel: root ? unique(panels(root).map((p) => p.getAttribute(PANEL) ?? '')) : [],
         filter: unique(Object.keys(decl.filters ?? {})),
-        open: undefined,
+        open: decl.places ? unique(decl.places) : undefined,
     };
     return decl.acts
         .filter((a) => targets[a] === undefined || targets[a].length > 0)
