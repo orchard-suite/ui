@@ -5,9 +5,9 @@
 # and signs its proof. From a worktree: make land BRANCH=<branch>.
 SHELL := /bin/bash
 
-.PHONY: check build land
+.PHONY: check build land scan
 
-check: node_modules
+check: node_modules scan
 	npm run -s typecheck
 	bun test src
 	npm run -s build
@@ -23,3 +23,8 @@ node_modules: package.json bun.lock
 
 land:
 	release-damnit land $(BRANCH)
+
+# Security flaws: the scanner reads what this change adds, and laws/caliper.yaml
+# says what stops it. A machine without code-scan says so and goes on.
+scan:
+	@if command -v code-scan >/dev/null; then code-scan; else echo "scan: code-scan is not installed here, so the code was not scanned" >&2; fi
