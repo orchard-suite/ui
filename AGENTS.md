@@ -37,7 +37,9 @@ and the panel that puts Sprout beside a member's page (ORC-0063), in
 ## Check
 
 `make check` typechecks, runs `bun test src`, builds `dist` and checks it is
-committed, then runs `hedge audit` where hedge is installed.
+committed, then runs `hedge audit` where hedge is installed. First it runs
+`make scan`, which fails on a security flaw the change adds, where code-scan
+is installed.
 
 ## Delivery
 
